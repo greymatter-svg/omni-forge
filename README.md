@@ -1,70 +1,38 @@
-﻿# pptx-forge
+# omni-forge
 
-Client-side PowerPoint (`.pptx`) merger built with Next.js, TypeScript, and a dedicated Web Worker. Combines decks exported from different tools (PowerPoint, Google Slides, Canva, Gamma, and `python-pptx`) without triggering desktop PowerPoint repair dialogs or losing themes, media, and speaker notes.
+Merge and organize **PowerPoint (`.pptx`)**, **Word (`.docx`)**, and **PDF (`.pdf`)** files directly in your browser without losing formatting or uploading your files to a server.
 
-![PPTX Forge Workspace](public/preview.png)
+**Live App:** [omni-forge-nu.vercel.app](https://omni-forge-nu.vercel.app)
 
-## What It Fixes
+## Features
 
-- **Per-deck theme isolation (or unification):** Clones each deck's `slideMaster`, `slideLayout`, and `theme` parts into isolated namespaces (`d0_`, `d1_`, ...) so mixed decks retain their original styling, or optionally remaps all slides onto the first deck's master.
-- **Strict OOXML schema compliance:** Reassigns colliding `sldId`, `sldLayoutId`, and `sldMasterId` values, enforces a single global `notesMaster` (`maxOccurs="1"`) when multiple decks include speaker notes, rewrites `notesSlide` back-references, and strips orphaned comment relationships.
-- **Prefix-agnostic & path-safe parsing:** Handles `ns0:`/`ns1:` XML namespace prefixes (`ElementTree` / `python-pptx` exports) and normalizes leading-slash relationship targets (e.g., `/ppt/slides/slide2.xml`).
-- **Aspect ratio normalization:** Scales coordinates, tables (`<a:tbl>`), and nested grouped shapes (`<p:grpSp>`) proportionally across `16:9` and `4:3` decks.
-- **Media pipeline:**
-  - Deduplicates identical binary assets across decks using SHA-256 hashing.
-  - Detects disguised WebP/AVIF streams via magic bytes and transcodes them to PNG via `OffscreenCanvas`.
-  - Preserves native `.svg` parts for `<asvg:svgBlip>` vector graphics.
-  - Downloads and embeds external `r:link` web images locally so desktop PowerPoint renders them immediately even in Protected View.
-  - Flags broken AI-exporter placeholder images via pixel-level canvas analysis and lets you replace them with verified photos or local uploads before exporting.
+- **PowerPoint Merger (`/pptx`)**: Combine multiple presentations, select or reorder individual slides, adjust slide size (`Wide 16:9`, `Classic 4:3`, or `Match 1st`), keep each file's look or match the first file, swap fonts, and replace missing or broken images.
+- **Word Merger (`/docx`)**: Combine Word documents or select specific sections, drag to reorder, control page breaks between files or sections, keep each file's original look or match the first document, swap fonts, and preserve headers, footers, numbered lists, footnotes, and images.
+- **PDF Merger (`/pdf`)**: Preview pages visually, drag to reorder or rotate pages, match page sizes (`A4` or `US Letter`), preserve or group Table of Contents bookmarks, and keep fillable forms editable or lock them in.
 
-![PPTX Forge Placeholder Auto-Heal](public/preview-images.png)
-- **Font auditing & bulk remapping:** Detects non-system web fonts across loaded decks and remaps them to Windows-safe fonts (`Calibri`, `Times New Roman`, `Arial`, etc.).
-- **Charts & internal links:** Clones native PowerPoint charts (`<c:chart>` + embedded `.xlsx` workbooks) and remaps internal slide-to-slide jump hyperlinks to their new output slide numbers.
+## Privacy & Architecture
 
-## Privacy Model
+- **100% Client-Side**: All file parsing, reordering, and merging happens locally in your browser—nothing is uploaded to a server.
+- **Automatic Cleanup**: Source files are automatically cleared from memory as soon as your merged file downloads.
+- **Zero Storage**: No database, no accounts, no file history, and no daily limits.
 
-- **Zero file uploads:** All `.pptx` reading, XML graph cloning, media deduplication, and ZIP packaging happen locally inside a browser Web Worker (`src/workers/merge.worker.ts`).
-- **Post-export memory wipe:** Enabled by default. After the merged `.pptx` downloads, the app clears stored `ArrayBuffer`s, revokes `blob:` URLs, and restarts the Web Worker to drop the file heap immediately.
-- **Optional network calls:** Only `/api/proxy-image` (CORS proxy for external `r:link` images) and `/api/resolve-image` (keyword photo search for broken placeholders) make outbound requests when needed.
+## Screenshots
 
-## Architecture
+### Home Hub
+![omni-forge Home](<docs/screenshots/Screenshot (143).png>)
 
-    src/
-    ├── app/
-    │   ├── api/
-    │   │   ├── proxy-image/route.ts    # CORS proxy for external r:link images
-    │   │   └── resolve-image/route.ts  # Spell-checked photo lookup for broken placeholders
-    │   ├── layout.tsx
-    │   └── page.tsx                    # 3-pane workspace + worker lifecycle & memory wipe
-    ├── components/
-    │   ├── DeckSidebar.tsx             # Loaded deck library & slide picker
-    │   ├── Dropzone.tsx                # Multi-file .pptx upload
-    │   ├── SlideBoard.tsx              # Drag-and-drop slide sorter (@dnd-kit)
-    │   ├── MediaReplacer.tsx           # Placeholder inspector, thumbnail picker & upload
-    │   ├── FontRemapper.tsx            # Cross-deck font audit & bulk replacement
-    │   └── ExportBar.tsx               # Canvas size, theme mode, switches & export report
-    ├── engine/
-    │   ├── ooxml.ts                    # Prefix-agnostic XML & .rels helpers
-    │   ├── inspector.ts                # Deck/slide parser, font audit & media discovery
-    │   ├── graphCloner.ts              # Recursive OPC relationship graph cloner
-    │   ├── media.ts                    # SHA-256 dedupe, magic-byte check & transcoding
-    │   ├── scaler.ts                   # 4:3 <-> 16:9 coordinate, table & group scaler
-    │   ├── contentTypes.ts             # [Content_Types].xml builder
-    │   ├── validator.ts                # Post-merge structural OOXML validator
-    │   └── merger.ts                   # Top-level merge orchestrator
-    └── workers/
-        └── merge.worker.ts             # Web Worker bridge + OffscreenCanvas pixel classifier
+### PowerPoint Merger
+![PowerPoint Merger](<docs/screenshots/Screenshot (144).png>)
+
+### Word Merger
+![Word Merger](<docs/screenshots/Screenshot (145).png>)
+
+### PDF Merger
+![PDF Merger](<docs/screenshots/Screenshot (146).png>)
 
 ## Local Development
 
-    npm install
-    npm run dev
-
-Open `http://localhost:3000`.
-
-## Testing & Verification
-
-    npx tsc --noEmit
-    npx vitest run
-    npm run build
-
+```bash
+npm install
+npm run dev
+```
