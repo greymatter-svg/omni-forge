@@ -85,7 +85,7 @@ export default function OmniHubPage() {
       <div className="max-w-2xl">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/70 px-3 py-1 text-xs text-zinc-300">
           <Sparkles className="h-3.5 w-3.5 text-[#e86a33]" />
-          <span>All-in-one ? Free &amp; Private</span>
+          <span>All-in-one · Free &amp; Private</span>
         </div>
 
         <h1 className="text-3xl font-semibold tracking-tight text-zinc-50 sm:text-4xl">
@@ -95,7 +95,7 @@ export default function OmniHubPage() {
 
         <p className="mt-3 text-sm leading-relaxed text-zinc-400">
           Combine PowerPoint, Word, and PDF files without messing up your formatting. Everything
-          runs right on your computer ? no uploads, no database, and automatic cleanup after every
+          runs right on your computer — no uploads, no database, and automatic cleanup after every
           download.
         </p>
       </div>
