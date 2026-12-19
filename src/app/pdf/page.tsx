@@ -15,7 +15,6 @@ import {
   Loader2,
   RotateCcw,
   RotateCw,
-  ShieldCheck,
   SlidersHorizontal,
   Trash2,
   Upload,
@@ -437,18 +436,12 @@ export default function PdfForgeWorkspace() {
           </span>
         </div>
 
-        <div className="flex items-center gap-4 text-xs text-zinc-400">
-          <div className="hidden items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-emerald-400 ring-1 ring-emerald-500/20 md:flex">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            <span>Runs locally on your device</span>
-          </div>
-          <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
-            <span>{docs.length} {docs.length === 1 ? "file" : "files"}</span>
-            <span className="text-zinc-700">|</span>
-            <span>{includedPages.length} pages</span>
-            <span className="text-zinc-700">|</span>
-            <span>{totalOutlines} bookmarks</span>
-          </div>
+        <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
+          <span>{docs.length} {docs.length === 1 ? "file" : "files"}</span>
+          <span className="text-zinc-700">|</span>
+          <span>{includedPages.length} pages</span>
+          <span className="text-zinc-700">|</span>
+          <span>{totalOutlines} bookmarks</span>
         </div>
       </header>
 

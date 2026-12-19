@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Image as ImageIcon, Layers, Presentation, ShieldCheck, Trash2, Type } from 'lucide-react';
+import { Image as ImageIcon, Layers, Presentation, Trash2, Type } from 'lucide-react';
 import {
   AspectRatioPreset,
   DeckInfo,
@@ -440,8 +440,8 @@ export default function HomePage() {
           </button>
         </nav>
 
-        <div className="flex items-center gap-2">
-          {decks.length > 0 ? (
+        <div className="flex items-center gap-3">
+          {decks.length > 0 && (
             <button
               type="button"
               onClick={() => wipeWorkspaceMemory(false)}
@@ -450,12 +450,16 @@ export default function HomePage() {
               <Trash2 className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Start over</span>
             </button>
-          ) : (
-            <div className="hidden items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-0.5 text-xs text-emerald-400 ring-1 ring-emerald-500/20 md:flex">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              <span>Runs locally on your device</span>
-            </div>
           )}
+          <div className="hidden items-center gap-3 font-mono text-[11px] text-zinc-400 md:flex">
+            <span>
+              {decks.length} {decks.length === 1 ? 'file' : 'files'}
+            </span>
+            <span className="text-zinc-700">|</span>
+            <span>
+              {queue.length} {queue.length === 1 ? 'slide' : 'slides'}
+            </span>
+          </div>
         </div>
       </header>
 

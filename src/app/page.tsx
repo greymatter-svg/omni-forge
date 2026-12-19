@@ -3,8 +3,11 @@ import {
   ArrowRight,
   Database,
   Eraser,
+  FileCheck2,
   FileStack,
   FileText,
+  Gauge,
+  Layers,
   Lock,
   Presentation,
   Sparkles,
@@ -76,6 +79,21 @@ const DIFFERENCES = [
     icon: Zap,
     title: "Formatting stays intact",
     body: "Built to prevent the broken themes, shifted lists, and missing bookmarks other tools leave behind.",
+  },
+  {
+    icon: Layers,
+    title: "No broken themes across slide tools",
+    body: "Merges decks from PowerPoint, Canva, Gamma, and Google Slides while auto-fitting mismatched slide sizes and repairing broken image links instead of flattening styles.",
+  },
+  {
+    icon: FileCheck2,
+    title: "Document structure stays intact",
+    body: "Preserves mixed portrait/landscape layouts, numbered lists, and footnotes in Word, plus clickable Table of Contents bookmarks and fillable forms in PDFs.",
+  },
+  {
+    icon: Gauge,
+    title: "No upload queues, file-size paywalls, or watermarks",
+    body: "Because processing happens directly in browser memory, there is no waiting for server uploads, no artificial daily limits, and no branding stamped onto your files.",
   },
 ];
 
@@ -149,28 +167,48 @@ export default function OmniHubPage() {
         <div className="mb-5">
           <h2 className="text-sm font-semibold text-zinc-100">Why omni-forge is different</h2>
           <p className="mt-1 text-xs text-zinc-500">
-            Privacy isn&apos;t an optional toggle here ? it&apos;s built into how every tool works.
+            Privacy isn&apos;t an optional toggle here — it&apos;s built into how every tool works.
           </p>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {DIFFERENCES.map((item) => {
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {DIFFERENCES.map((item, idx) => {
             const Icon = item.icon;
+            const isTrailingFull = idx === DIFFERENCES.length - 1;
             return (
               <div
                 key={item.title}
-                className="rounded-xl border border-zinc-800/70 bg-zinc-900/30 p-4"
+                className={
+                  "rounded-xl border border-zinc-800/70 bg-zinc-900/30 p-4 " +
+                  (isTrailingFull
+                    ? "flex items-start gap-3 sm:col-span-2 lg:col-span-3"
+                    : "")
+                }
               >
-                <div className="mb-2.5 flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20">
+                <div
+                  className={
+                    "flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-400 ring-1 ring-emerald-500/20 " +
+                    (isTrailingFull ? "mt-0.5" : "mb-2.5")
+                  }
+                >
                   <Icon className="h-4 w-4" />
                 </div>
-                <h3 className="text-xs font-semibold text-zinc-100">{item.title}</h3>
-                <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">{item.body}</p>
+                <div>
+                  <h3 className="text-xs font-semibold text-zinc-100">{item.title}</h3>
+                  <p className="mt-1 text-[11px] leading-relaxed text-zinc-400">{item.body}</p>
+                </div>
               </div>
             );
           })}
         </div>
       </section>
+
+      <footer className="mt-10 flex flex-col items-start justify-between gap-2 border-t border-zinc-900 pt-5 text-xs text-zinc-500 sm:flex-row sm:items-center">
+        <p>© 2026 omni-forge. All rights reserved.</p>
+        <Link href="/privacy" className="transition hover:text-zinc-300">
+          Privacy
+        </Link>
+      </footer>
     </main>
   );
 }
