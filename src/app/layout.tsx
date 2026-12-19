@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { OmniNav } from "@/components/OmniNav";
 import "./globals.css";
@@ -17,9 +17,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://omni-forge-nu.vercel.app"),
-  title: "omni-forge â€” Merge PowerPoint, Word & PDF Files Privately",
+  title: "omni-forge — Local Word, PDF & PowerPoint Merger",
   description:
-    "Combine and reorder PowerPoint, Word, and PDF files right in your browser without losing your formatting or uploading your files.",
+    "Combine and reorder Word, PDF, and PowerPoint files locally in browser memory with formatting preserved and zero uploads.",
 };
 
 export default function RootLayout({
@@ -28,10 +28,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} ${inter.className} min-h-screen bg-[#0f0f10] text-zinc-100 antialiased selection:bg-[#e86a33]/30 selection:text-white`}
-      >
+    <html
+      lang="en"
+      className={`dark ${inter.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <OmniNav />
         {children}
       </body>
