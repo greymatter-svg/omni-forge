@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { OmniNav } from "@/components/OmniNav";
 import "./globals.css";
@@ -17,7 +17,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://omni-forge-nu.vercel.app"),
-  title: "omni-forge â€” Merge PowerPoint, Word & PDF Files Privately",
+  title: "omni-forge — Merge PowerPoint, Word & PDF Files Privately",
   description:
     "Combine and reorder PowerPoint, Word, and PDF files right in your browser without losing your formatting or uploading your files.",
 };
