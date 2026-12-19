@@ -10,6 +10,7 @@ interface ExportBarProps {
   masterMode: MasterMode;
   isMerging: boolean;
   report: MergeReport | null;
+  wipedAfterExport?: boolean;
   error: string | null;
   onAspectRatioChange: (val: AspectRatioPreset) => void;
   onMasterModeChange: (val: MasterMode) => void;
@@ -22,6 +23,7 @@ export function ExportBar({
   masterMode,
   isMerging,
   report,
+  wipedAfterExport,
   error,
   onAspectRatioChange,
   onMasterModeChange,
@@ -117,6 +119,11 @@ export function ExportBar({
               </span>
             </div>
             <div className="mt-2 space-y-1 text-[11px] text-zinc-400">
+              {wipedAfterExport && (
+                <p className="text-emerald-400/80">
+                  Original files were automatically cleared for privacy.
+                </p>
+              )}
               <p>Total slides: {report.totalSlides}</p>
               <p>Auto-resized: {report.scaledSlidesCount}</p>
               <p>

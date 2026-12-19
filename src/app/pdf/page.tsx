@@ -442,127 +442,16 @@ export default function PdfForgeWorkspace() {
             <ShieldCheck className="h-3.5 w-3.5" />
             <span>Runs locally on your device</span>
           </div>
-          {docs.length > 0 && (
-            <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
-              <span>{docs.length} {docs.length === 1 ? "file" : "files"}</span>
-              <span className="text-zinc-700">|</span>
-              <span>{includedPages.length} pages</span>
-              <span className="text-zinc-700">|</span>
-              <span>{totalOutlines} bookmarks</span>
-            </div>
-          )}
+          <div className="flex items-center gap-3 font-mono text-[11px] text-zinc-400">
+            <span>{docs.length} {docs.length === 1 ? "file" : "files"}</span>
+            <span className="text-zinc-700">|</span>
+            <span>{includedPages.length} pages</span>
+            <span className="text-zinc-700">|</span>
+            <span>{totalOutlines} bookmarks</span>
+          </div>
         </div>
       </header>
 
-      {docs.length === 0 ? (
-        <div
-          className="relative flex flex-1 flex-col items-center justify-center overflow-y-auto bg-[#0f0f10] px-6 py-12"
-          style={{
-            backgroundImage:
-              "radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px)",
-            backgroundSize: "24px 24px",
-          }}
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".pdf,application/pdf"
-            multiple
-            onChange={handleFileInputChange}
-            className="hidden"
-          />
-
-          {lastExport && (
-            <div className="mb-6 flex w-full max-w-xl items-center justify-between gap-3 rounded-xl border border-emerald-500/25 bg-[#161a18] px-4 py-3 text-sm text-zinc-200 shadow-lg">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400">
-                  <Check className="h-3.5 w-3.5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate font-medium">Saved {lastExport.filename}</p>
-                  <p className="text-xs text-zinc-400">
-                    {lastExport.stats.totalPages}{" "}
-                    {lastExport.stats.totalPages === 1 ? "page" : "pages"} · Original files cleared
-                    for privacy
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setLastExport(null)}
-                className="rounded-lg p-1 text-zinc-500 hover:bg-white/5 hover:text-zinc-200"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-
-          {errorBanner && (
-            <div className="mb-6 flex w-full max-w-xl items-start justify-between gap-2.5 rounded-xl border border-rose-500/30 bg-rose-950/30 px-4 py-3 text-sm text-rose-200">
-              <div className="flex items-start gap-2.5">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-rose-400" />
-                <p>{errorBanner}</p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setErrorBanner(null)}
-                className="rounded-lg p-1 text-rose-300/70 hover:bg-white/5 hover:text-rose-100"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          )}
-
-          <div className="w-full max-w-xl text-center">
-            <h2 className="text-2xl font-semibold tracking-tight text-zinc-100 sm:text-3xl">
-              Combine PDF files without losing bookmarks or forms
-            </h2>
-            <p className="mt-2.5 text-sm text-zinc-400">
-              Merge .pdf files right in your browser, preview and reorder pages, and rotate
-              individual sheets. Your files are never uploaded.
-            </p>
-
-            <div
-              onDragOver={(e) => {
-                e.preventDefault();
-                setIsDraggingFile(true);
-              }}
-              onDragLeave={() => setIsDraggingFile(false)}
-              onDrop={handleFileDropZone}
-              onClick={() => fileInputRef.current?.click()}
-              className={`mt-8 cursor-pointer rounded-2xl border p-10 transition-all ${
-                isDraggingFile
-                  ? "scale-[1.01] border-emerald-500 bg-emerald-500/[0.06]"
-                  : "border-white/[0.09] bg-[#161618] shadow-2xl shadow-black/40 hover:border-white/[0.16] hover:bg-[#19191c]"
-              }`}
-            >
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/25">
-                <Upload className="h-5 w-5" />
-              </div>
-
-              <p className="mt-4 text-sm font-medium text-zinc-100">
-                {busyStage ?? "Drop PDF files here"}
-              </p>
-              <p className="mt-1 text-xs text-zinc-500">
-                or click to pick one or more .pdf files from your computer
-              </p>
-
-              <span className="mt-5 inline-flex items-center rounded-lg bg-emerald-500 px-4 py-2 text-xs font-medium text-zinc-950 shadow-sm transition hover:bg-emerald-400">
-                Choose PDF files
-              </span>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-zinc-500">
-              <span>Keeps clickable bookmarks</span>
-              <span className="text-zinc-700">•</span>
-              <span>Editable or locked fillable forms</span>
-              <span className="text-zinc-700">•</span>
-              <span>Rotate &amp; resize to A4 or Letter</span>
-            </div>
-          </div>
-        </div>
-      ) : (
-        <>
       {/* Error Banner */}
       {errorBanner && (
         <div className="flex items-center justify-between border-b border-red-500/30 bg-red-950/50 px-5 py-2 text-xs text-red-200">
@@ -1130,8 +1019,6 @@ export default function PdfForgeWorkspace() {
           </div>
         </aside>
       </div>
-        </>
-      )}
     </div>
   );
 }

@@ -23,6 +23,7 @@ import {
   ArrowRight,
   BarChart3,
   Copy,
+  Presentation,
   Shapes,
   StickyNote,
   X,
@@ -241,12 +242,27 @@ export function SlideBoard({
         )}
 
         {queue.length === 0 ? (
-          <div className="flex h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.08] text-center">
-            <p className="text-sm text-zinc-400">No slides selected yet</p>
-            <p className="mt-1 text-xs text-zinc-500">
-              Pick slides from your files on the left, or click +All to add an entire presentation.
-            </p>
-          </div>
+          decks.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center text-center">
+              <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-zinc-900 text-zinc-500 ring-1 ring-zinc-800">
+                <Presentation className="h-6 w-6" />
+              </div>
+              <h2 className="text-sm font-medium text-zinc-200">
+                No PowerPoint files added yet
+              </h2>
+              <p className="mt-1 max-w-md text-xs text-zinc-500">
+                Add your .pptx files on the left. Pick individual slides, fix missing or broken
+                images, unify fonts, and drag slides into any order.
+              </p>
+            </div>
+          ) : (
+            <div className="flex h-72 flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.08] text-center">
+              <p className="text-sm text-zinc-400">No slides selected yet</p>
+              <p className="mt-1 text-xs text-zinc-500">
+                Pick slides from your files on the left, or click +All to add an entire presentation.
+              </p>
+            </div>
+          )
         ) : (
           <DndContext
             sensors={sensors}

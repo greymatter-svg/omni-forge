@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ChevronDown, ChevronRight, FolderPlus, Plus, Trash2 } from 'lucide-react';
+import { ChevronDown, ChevronRight, FolderPlus, Plus, Trash2, Upload } from 'lucide-react';
 import { DeckInfo, SourceTool } from '@/engine/types';
 
 interface DeckSidebarProps {
@@ -9,6 +9,7 @@ interface DeckSidebarProps {
   deckColors: Record<string, string>;
   isInspecting: boolean;
   onAddDecksClick: () => void;
+  onFilesAdded: (files: File[]) => void;
   onAddAllSlides: (deckId: string) => void;
   onAddSingleSlide: (deckId: string, slideIndex: number) => void;
   onRemoveDeck: (deckId: string) => void;
@@ -27,15 +28,17 @@ export function DeckSidebar({
   deckColors,
   isInspecting,
   onAddDecksClick,
+  onFilesAdded,
   onAddAllSlides,
   onAddSingleSlide,
   onRemoveDeck,
 }: DeckSidebarProps) {
   const [collapsed, setCollapsed] = useState<Record<string, boolean>>({});
+  const [isDragging, setIsDragging] = useState(false);
 
   return (
     <aside className="flex w-full shrink-0 flex-col border-b border-white/[0.07] bg-[#141416] lg:w-72 lg:border-b-0 lg:border-r">
-      <div className="flex items-center justify-between px-4 py-3.5">
+      <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-3">
         <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
           Your Files ({decks.length})
         </span>
@@ -49,6 +52,38 @@ export function DeckSidebar({
         </button>
       </div>
 
+      <div className="p-3">
+        <div
+          onDragOver={(e) => {
+            e.preventDefault();
+            setIsDragging(true);
+          }}
+          onDragLeave={() => setIsDragging(false)}
+          onDrop={(e) => {
+            e.preventDefault();
+            setIsDragging(false);
+            const valid = Array.from(e.dataTransfer.files || []).filter((f) =>
+              f.name.toLowerCase().endsWith('.pptx')
+            );
+            if (valid.length > 0) onFilesAdded(valid);
+          }}
+          onClick={onAddDecksClick}
+          className={`flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-4 py-6 text-center transition ${
+            isDragging
+              ? 'border-[#e86a33] bg-[#e86a33]/10'
+              : 'border-white/[0.1] bg-white/[0.02] hover:border-white/[0.18] hover:bg-white/[0.04]'
+          }`}
+        >
+          <Upload className="mb-2 h-5 w-5 text-[#e86a33]" />
+          <p className="text-xs font-medium text-zinc-200">
+            Drop PowerPoint files here or browse
+          </p>
+          <p className="mt-1 text-[11px] text-zinc-500">
+            Keeps themes and layouts intact so you can reorder slides
+          </p>
+        </div>
+      </div>
+
       {isInspecting && (
         <div className="mx-3 mb-2 rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">
           Opening presentation...
@@ -56,7 +91,13 @@ export function DeckSidebar({
       )}
 
       <div className="flex-1 space-y-2 overflow-y-auto px-3 pb-4">
-        {decks.map((deck) => {
+        {decks.length === 0 ? (
+          <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-4 text-center text-xs text-zinc-500">
+            Add two or more PowerPoint decks to pick slides, fix broken images, unify fonts, and
+            combine them into one file.
+          </div>
+        ) : (
+          decks.map((deck) => {
           const isCollapsed = Boolean(collapsed[deck.id]);
           const accent = deckColors[deck.id] || '#e86a33';
 
@@ -152,7 +193,8 @@ export function DeckSidebar({
               )}
             </div>
           );
-        })}
+          })
+        )}
       </div>
     </aside>
   );

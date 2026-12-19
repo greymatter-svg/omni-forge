@@ -266,9 +266,13 @@ export function MediaReplacer({
       <div className="flex-1 overflow-y-auto p-6">
         {visibleAssets.length === 0 ? (
           <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-white/[0.08] text-center">
-            <p className="text-sm text-zinc-300">All slide images look good</p>
+            <p className="text-sm text-zinc-300">
+              {decks.length === 0 ? 'No PowerPoint files added yet' : 'All slide images look good'}
+            </p>
             <p className="mt-1 text-xs text-zinc-500">
-              Click &ldquo;All images ({allAssets.length})&rdquo; above if you want to swap any picture in your slides.
+              {decks.length === 0
+                ? 'Add your .pptx files on the left to inspect and fix missing or broken slide images.'
+                : `Click \u201CAll images (${allAssets.length})\u201D above if you want to swap any picture in your slides.`}
             </p>
           </div>
         ) : (

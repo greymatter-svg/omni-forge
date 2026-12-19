@@ -9,7 +9,6 @@ import {
   MasterMode,
   MergeReport,
 } from '@/engine/types';
-import { Dropzone } from '@/components/Dropzone';
 import { DeckSidebar } from '@/components/DeckSidebar';
 import { QueuedSlideItem, SlideBoard } from '@/components/SlideBoard';
 import { FontRemapper } from '@/components/FontRemapper';
@@ -388,60 +387,58 @@ export default function HomePage() {
           </span>
         </div>
 
-        {/* Center View Switcher (Only when presentations are loaded) */}
-        {decks.length > 0 && (
-          <nav className="flex items-center rounded-xl bg-[#0e0e10] p-1 ring-1 ring-white/[0.06]">
-            <button
-              type="button"
-              onClick={() => setActiveTab('slides')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
-                activeTab === 'slides'
-                  ? 'bg-[#26262b] text-white shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              <Layers className="h-3.5 w-3.5" />
-              <span>Slides</span>
-              <span className="ml-0.5 text-[11px] tabular-nums text-zinc-400">
-                {queue.length}
-              </span>
-            </button>
+        {/* Center View Switcher */}
+        <nav className="flex items-center rounded-xl bg-[#0e0e10] p-1 ring-1 ring-white/[0.06]">
+          <button
+            type="button"
+            onClick={() => setActiveTab('slides')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
+              activeTab === 'slides'
+                ? 'bg-[#26262b] text-white shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <Layers className="h-3.5 w-3.5" />
+            <span>Slides</span>
+            <span className="ml-0.5 text-[11px] tabular-nums text-zinc-400">
+              {queue.length}
+            </span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => setActiveTab('images')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
-                activeTab === 'images'
-                  ? 'bg-[#26262b] text-white shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              <ImageIcon className="h-3.5 w-3.5" />
-              <span>Images</span>
-              {brokenImageCount > 0 && (
-                <span className="ml-0.5 rounded-full bg-amber-500/20 px-1.5 py-0.2 text-[10px] font-semibold tabular-nums text-amber-300">
-                  {brokenImageCount}
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveTab('fonts')}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
-                activeTab === 'fonts'
-                  ? 'bg-[#26262b] text-white shadow-sm'
-                  : 'text-zinc-400 hover:text-zinc-200'
-              }`}
-            >
-              <Type className="h-3.5 w-3.5" />
-              <span>Fonts</span>
-              <span className="ml-0.5 text-[11px] tabular-nums text-zinc-400">
-                {uniqueFontCount}
+          <button
+            type="button"
+            onClick={() => setActiveTab('images')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
+              activeTab === 'images'
+                ? 'bg-[#26262b] text-white shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <ImageIcon className="h-3.5 w-3.5" />
+            <span>Images</span>
+            {brokenImageCount > 0 && (
+              <span className="ml-0.5 rounded-full bg-amber-500/20 px-1.5 py-0.2 text-[10px] font-semibold tabular-nums text-amber-300">
+                {brokenImageCount}
               </span>
-            </button>
-          </nav>
-        )}
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('fonts')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition ${
+              activeTab === 'fonts'
+                ? 'bg-[#26262b] text-white shadow-sm'
+                : 'text-zinc-400 hover:text-zinc-200'
+            }`}
+          >
+            <Type className="h-3.5 w-3.5" />
+            <span>Fonts</span>
+            <span className="ml-0.5 text-[11px] tabular-nums text-zinc-400">
+              {uniqueFontCount}
+            </span>
+          </button>
+        </nav>
 
         <div className="flex items-center gap-2">
           {decks.length > 0 ? (
@@ -463,95 +460,83 @@ export default function HomePage() {
       </header>
 
       {/* Main Content */}
-      {decks.length === 0 ? (
-        <Dropzone
+      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
+        <DeckSidebar
+          decks={decks}
+          deckColors={deckColors}
           isInspecting={isInspecting}
+          onAddDecksClick={() => addFileInputRef.current?.click()}
+          onFilesAdded={(files) => void handleFilesAdded(files)}
+          onAddAllSlides={handleAddAllSlides}
+          onAddSingleSlide={handleAddSingleSlide}
+          onRemoveDeck={handleRemoveDeck}
+        />
+
+        <main className="min-h-0 flex-1 overflow-hidden bg-[#0f0f10]">
+          {activeTab === 'slides' && (
+            <SlideBoard
+              decks={decks}
+              deckColors={deckColors}
+              queue={queue}
+              brokenImageCount={brokenImageCount}
+              resolvedImageCount={resolvedImageCount}
+              onQueueChange={setQueue}
+              onDuplicateSlide={handleDuplicateSlide}
+              onOpenImagesTab={() => setActiveTab('images')}
+            />
+          )}
+
+          {/* Keep MediaReplacer mounted so broken images auto-fix in background */}
+          <div className={activeTab === 'images' ? 'h-full' : 'hidden'}>
+            <MediaReplacer
+              decks={decks}
+              deckColors={deckColors}
+              overrides={mediaOverrides}
+              onOverrideSet={(key, entry) =>
+                setMediaOverrides((prev) => {
+                  const old = prev[key];
+                  if (old?.previewUrl.startsWith('blob:')) {
+                    URL.revokeObjectURL(old.previewUrl);
+                  }
+                  return { ...prev, [key]: entry };
+                })
+              }
+              onOverrideClear={(key) =>
+                setMediaOverrides((prev) => {
+                  const next = { ...prev };
+                  const old = next[key];
+                  if (old?.previewUrl.startsWith('blob:')) {
+                    URL.revokeObjectURL(old.previewUrl);
+                  }
+                  delete next[key];
+                  return next;
+                })
+              }
+            />
+          </div>
+
+          {activeTab === 'fonts' && (
+            <FontRemapper
+              decks={decks}
+              mappings={fontMappings}
+              onMappingsChange={setFontMappings}
+            />
+          )}
+        </main>
+
+        <ExportBar
+          selectedCount={queue.length}
+          aspectRatio={aspectRatio}
+          masterMode={masterMode}
+          isMerging={isMerging}
           report={report}
           wipedAfterExport={wipedAfterExport}
           error={error}
-          onFilesAdded={handleFilesAdded}
-          onDismissReport={() => {
-            setReport(null);
-            setWipedAfterExport(false);
-          }}
+          onAspectRatioChange={setAspectRatio}
+          onMasterModeChange={setMasterMode}
+          onMerge={handleMerge}
         />
-      ) : (
-        <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-          <DeckSidebar
-            decks={decks}
-            deckColors={deckColors}
-            isInspecting={isInspecting}
-            onAddDecksClick={() => addFileInputRef.current?.click()}
-            onAddAllSlides={handleAddAllSlides}
-            onAddSingleSlide={handleAddSingleSlide}
-            onRemoveDeck={handleRemoveDeck}
-          />
-
-          <main className="min-h-0 flex-1 overflow-hidden bg-[#0f0f10]">
-            {activeTab === 'slides' && (
-              <SlideBoard
-                decks={decks}
-                deckColors={deckColors}
-                queue={queue}
-                brokenImageCount={brokenImageCount}
-                resolvedImageCount={resolvedImageCount}
-                onQueueChange={setQueue}
-                onDuplicateSlide={handleDuplicateSlide}
-                onOpenImagesTab={() => setActiveTab('images')}
-              />
-            )}
-
-            {/* Keep MediaReplacer mounted so broken images auto-fix in background */}
-            <div className={activeTab === 'images' ? 'h-full' : 'hidden'}>
-              <MediaReplacer
-                decks={decks}
-                deckColors={deckColors}
-                overrides={mediaOverrides}
-                onOverrideSet={(key, entry) =>
-                  setMediaOverrides((prev) => {
-                    const old = prev[key];
-                    if (old?.previewUrl.startsWith('blob:')) {
-                      URL.revokeObjectURL(old.previewUrl);
-                    }
-                    return { ...prev, [key]: entry };
-                  })
-                }
-                onOverrideClear={(key) =>
-                  setMediaOverrides((prev) => {
-                    const next = { ...prev };
-                    const old = next[key];
-                    if (old?.previewUrl.startsWith('blob:')) {
-                      URL.revokeObjectURL(old.previewUrl);
-                    }
-                    delete next[key];
-                    return next;
-                  })
-                }
-              />
-            </div>
-
-            {activeTab === 'fonts' && (
-              <FontRemapper
-                decks={decks}
-                mappings={fontMappings}
-                onMappingsChange={setFontMappings}
-              />
-            )}
-          </main>
-
-          <ExportBar
-            selectedCount={queue.length}
-            aspectRatio={aspectRatio}
-            masterMode={masterMode}
-            isMerging={isMerging}
-            report={report}
-            error={error}
-            onAspectRatioChange={setAspectRatio}
-            onMasterModeChange={setMasterMode}
-            onMerge={handleMerge}
-          />
-        </div>
-      )}
+      </div>
     </div>
   );
 }
